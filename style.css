@@ -1,0 +1,237 @@
+:root {
+    --accent: #6ee7b7;
+    --muted: #9aa3ad;
+    --bg-overlay: rgba(0, 0, 0, 0.55);
+    --glass: rgba(255, 255, 255, 0.06);
+    --max-width: 1100px;
+    --radius: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color: #e6eef3;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #111;
+}
+
+/* Fullscreen background image + dark gradient overlay */
+.hero {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('bg.png');
+    background-size: cover;
+    background-position: center center;
+    z-index: 0;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.75) 100%);
+    z-index: 1;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 28px;
+}
+
+/* Top nav */
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #111827, #0f172a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 18px;
+    box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6);
+}
+
+.brand h1 {
+    font-size: 18px;
+    margin: 0;
+    letter-spacing: 0.2px;
+}
+
+.brand p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.menu {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+.menu a {
+    color: rgba(230, 238, 243, 0.9);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* Center panel */
+.hero-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 120px);
+}
+
+.card {
+    width: 100%;
+    max-width: 760px;
+    padding: 48px;
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+    box-shadow: 0 8px 40px rgba(2, 6, 23, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(6px);
+}
+
+.card h2 {
+    margin: 0 0 8px 0;
+    font-size: 28px;
+}
+
+.card p.lead {
+    margin: 0 0 22px 0;
+    color: var(--muted);
+}
+
+.input-row {
+    display: flex;
+    gap: 14px;
+}
+
+.input-row input[type=text] {
+    flex: 1;
+    padding: 18px 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: transparent;
+    color: inherit;
+    font-size: 16px;
+    outline: none;
+}
+
+.input-row button {
+    padding: 14px 20px;
+    border-radius: 10px;
+    border: 0;
+    background: linear-gradient(90deg, var(--accent), #34d399);
+    color: #012018;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.hint {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Result box */
+.result {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--glass);
+    color: var(--muted);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* Footer */
+.footer {
+    margin-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+    .card {
+        padding: 24px;
+    }
+    .logo {
+        width: 42px;
+        height: 42px;
+        font-size: 16px;
+    }
+    .input-row {
+        flex-direction: column;
+    }
+    .input-row button {
+        width: 100%;
+    }
+}
+
+/* --- Fun ad boxes --- */
+.ad {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 350px;
+    height: 200px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    z-index: 5;
+    backdrop-filter: blur(4px);
+}
+.ad img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.ad-left { left: 24px; }
+.ad-right { right: 24px; }
+
+@media (max-width: 900px) {
+    .ad { display: none; } /* hide ads on small screens */
+}

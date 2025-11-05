@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LayoutLab — Order Check</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hero" role="img" aria-label="Background image with dark gradient overlay"></div>
+<div class="container">
+    <nav class="nav" aria-label="Main navigation">
+        <div class="brand">
+            <div class="logo">LLGD</div>
+            <div>
+                <h1>LayoutLab GD</h1>
+                <p>GD Layout Marketplace</p>
+            </div>
+        </div>
+        <div class="menu" role="navigation">
+            <a href="#">Home</a>
+            <a href="#">Browse</a>
+            <a href="#">Support</a>
+            <a href="#">Login</a>
+        </div>
+    </nav>
+
+    <main class="hero-inner" role="main">
+        <section class="card" aria-labelledby="order-check">
+            <h2 id="order-check">Check your Order</h2>
+            <p class="lead">Enter your Order‑ID below to see fulfillment status for your Geometry Dash layout.</p>
+
+            <form id="checkForm" class="input-row" autocomplete="off">
+                <input id="orderId" type="text" name="order" placeholder="Enter Order‑ID to check" aria-label="Order ID" required>
+                <button type="submit">Check</button>
+            </form>
+
+            <div id="hint" class="hint">Tip: valid Order‑IDs start with <code>LL</code></div>
+
+            <div id="result" class="result" style="display:none;">—</div>
+
+            <div class="footer">
+                <div>Questions? <a href="#" style="color:var(--accent); text-decoration:none">Contact Support</a></div>
+                <div>© LayoutLab GD 2025</div>
+            </div>
+        </section>
+    </main>
+    <div class="ad ad-left">
+        <img id="adLeft" alt="Funny ad">
+    </div>
+    <div class="ad ad-right">
+        <img id="adRight" alt="Funny ad">
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById('checkForm');
+    const orderInput = document.getElementById('orderId');
+    const result = document.getElementById('result');
+
+    function fakeLookup(id) {
+        const digits = id.replace(/[^0-9]/g, '');
+        if (!digits) return { status: 'invalid' };
+        if (id === "LL-298174-MX") {
+            return {
+                status: 'fulfilled',
+                item: 'Octane Layout',
+                date: '04 November 2025',
+                file: 'octane_layout.gmd',
+                plan: 'Basic'
+            };
+        }
+        return { status: 'invalid' };
+    }
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const id = orderInput.value.trim();
+        result.style.display = 'block';
+        result.textContent = 'Looking up Order ID...';
+        setTimeout(() => {
+            const res = fakeLookup(id);
+            if (res.status === 'invalid') {
+                result.innerHTML = '<strong>Invalid Order ID.</strong> Please enter a code like <code>LL-123456-AB</code>.';
+            } else if (res.status === 'fulfilled') {
+                result.innerHTML = `
+                    <strong>Order Found — Fulfilled</strong><br>
+                    Item: ${res.item}<br>
+                    Date: ${res.date}<br>
+                    Delivery Plan: <strong>${res.plan}</strong><br>
+                    Download: <span style="color:#f87171;font-weight:600;">Locked — Upgrade to Premium</span>
+                `;
+            } else {
+                result.innerHTML = '<strong>Order Status:</strong> Pending fulfillment. Please check back later.';
+            }
+        }, 800);
+    });
+
+
+    /* --- AD RANDOMIZER --- */
+    const ads = ['ad1.png', 'ad2.png', 'ad3.png', 'ad4.png'];
+    const adLeft = document.getElementById('adLeft');
+    const adRight = document.getElementById('adRight');
+
+    let lastLeft = null;
+    let lastRight = null;
+
+    function pickDifferent(last) {
+        let next;
+        do {
+            next = ads[Math.floor(Math.random() * ads.length)];
+        } while (next === last);
+        return next;
+    }
+
+    function changeAd(imgElem, lastRefName) {
+        const next = pickDifferent(window[lastRefName]);
+        window[lastRefName] = next;
+
+        // Fade-out, swap, fade-in
+        imgElem.style.opacity = 0;
+        setTimeout(() => {
+            imgElem.src = next;
+            imgElem.style.opacity = 1;
+        }, 400);
+    }
+
+    // initial random setup
+    lastLeft = pickDifferent(null);
+    lastRight = pickDifferent(lastLeft);
+    adLeft.src = lastLeft;
+    adRight.src = lastRight;
+
+    // rotate ads every 3s
+    setInterval(() => {
+        changeAd(adLeft, 'lastLeft');
+        changeAd(adRight, 'lastRight');
+    }, 5000);
+</script>
+
+</body>
+</html>
